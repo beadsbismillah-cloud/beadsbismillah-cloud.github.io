@@ -1,127 +1,391 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bismillah Beads</title>
+<title>Bismillah Beads | Handmade with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-body {
-margin: 0;
-font-family: Arial, sans-serif;
-background: #fff8f5;
-color: #493b3b;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#390719;color:#f8dfb5;font-family:'Cormorant Garamond',serif}
+:root{--gold:#edca91;--wine:#490b26;--pink:#bd6683}
+
+.topbar{
+ height:27px;text-align:center;background:#310516;
+ border-bottom:1px solid #a7794d;
+ color:#e9c18b;font-size:11px;letter-spacing:1px;
+ display:flex;align-items:center;justify-content:center;
 }
-header {
-background: #e9c6c4;
-text-align: center;
-padding: 30px;
+.header{
+ height:75px;padding:8px 3%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:linear-gradient(90deg,#300617,#590f2e,#300617);
+ border-bottom:1px solid #a9794d;
+ position:relative;z-index:5;
 }
-header h1 {font-size: 32px;}
-nav {
-background: white;
-padding: 15px;
-text-align: center;
+.search{font-size:13px;color:#f5d5a0}
+.logo{text-align:center}
+.logo h2{font-family:'Great Vibes';font-size:43px;font-weight:400;color:#f6d8a4}
+.logo p{font-size:8px;letter-spacing:3px;color:#e5c69e}
+.nav{display:flex;gap:17px}
+.nav a{color:#f5d7a8;text-decoration:none;font-size:12px}
+.nav a:hover{color:white}
+.cart{font-size:19px;color:#f4d59f}
+
+.hero{
+ min-height:380px;position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ background:
+ radial-gradient(ellipse at 80% 60%,#a33b60 0%,transparent 40%),
+ radial-gradient(ellipse at 10% 80%,#83163c 0%,transparent 50%),
+ linear-gradient(120deg,#330617,#6e1235,#360719);
+ border-bottom:1px solid #c79a64;
 }
-nav a {
-color: #684b4b;
-text-decoration: none;
-margin: 8px;
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:
+ repeating-linear-gradient(155deg,transparent 0 85px,#ffffff08 90px,transparent 105px),
+ radial-gradient(ellipse at 30% 0%,#a74a6a44,transparent 50%);
 }
-.hero {
-text-align: center;
-padding: 45px 15px;
+.hero:after{
+ content:"✧";position:absolute;top:50px;left:30%;
+ color:#ffe3a6;font-size:42px;
+ text-shadow:0 0 15px #ffdb82,0 0 30px #ffcf70;
 }
-.products {
-padding: 20px;
-text-align: center;
+.hero-text{
+ position:relative;z-index:2;width:46%;
+ padding:25px 0 25px 5%;
 }
-.product {
-background: white;
-padding: 20px;
-margin: 15px auto;
-max-width: 300px;
-border-radius: 15px;
+.hero-text h1{
+ font-family:'Great Vibes';font-size:clamp(65px,8vw,100px);
+ font-weight:400;line-height:.95;color:#f6d59c;
+ text-shadow:0 3px 15px #e5a85d;
 }
-.price {
-color: #a35d70;
-font-weight: bold;
+.hero-text .butterfly{font-size:35px}
+.hero-text p{font-style:italic;color:#f5d7bd;font-size:16px;margin:18px 0}
+.explore{
+ display:inline-block;padding:9px 25px;border-radius:30px;
+ border:1px solid #e5bd83;color:#f9dca8;
+ background:#5b102d;text-decoration:none;font-size:13px;
 }
-button {
-background: #b77c88;
-color: white;
-border: none;
-padding: 12px 25px;
-border-radius: 20px;
+.explore:hover{background:#e8c38c;color:#41091f}
+.hero-art{
+ position:absolute;right:0;top:0;width:58%;height:100%;
 }
-footer {
-background: #e9c6c4;
-text-align: center;
-padding: 20px;
+.hero-art svg{width:100%;height:100%}
+.sparkle{
+ position:absolute;color:#ffe4a5;
+ text-shadow:0 0 12px #fff0b0;
+ animation:shine 2s infinite alternate;
+}
+.s1{right:36%;top:16%;font-size:28px}
+.s2{right:10%;top:27%;font-size:22px}
+.s3{right:45%;bottom:15%;font-size:18px}
+@keyframes shine{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+
+.section{
+ background:linear-gradient(180deg,#570d2b,#390719);
+ padding:12px 5% 25px;
+}
+.heading{text-align:center;margin-bottom:15px}
+.heading h2{
+ font-family:'Great Vibes';font-weight:400;
+ font-size:39px;color:#f4d19a;
+}
+.heading p{font-size:11px;color:#e8c3a0}
+.heading .line{color:#e9bc80;font-size:13px;margin-top:2px}
+
+.collection-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.collection{
+ height:130px;position:relative;overflow:hidden;
+ border:1px solid #d9b17c;border-radius:11px;
+ background:linear-gradient(145deg,#a34a69,#4a0c26);
+ display:flex;align-items:center;justify-content:center;
+}
+.collection svg{width:100%;height:100%;position:absolute;inset:0}
+.collection:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#37071ddd,transparent 70%);
+}
+.collection a{
+ position:absolute;z-index:2;bottom:9px;
+ color:#ffe1a8;text-decoration:none;
+ border:1px solid #c79b68;background:#590e2b;
+ border-radius:20px;padding:5px 15px;font-size:12px;
+ white-space:nowrap;
+}
+.collection:hover{box-shadow:0 0 17px #e9bd8055;transform:translateY(-3px)}
+
+.benefits{
+ margin:0 4%;padding:13px 10px;
+ border:1px solid #d4a974;border-radius:35px;
+ display:flex;justify-content:space-around;flex-wrap:wrap;
+ gap:10px;background:linear-gradient(90deg,#480b24,#761b3d,#480b24);
+ color:#f4d49d;font-size:13px;
+}
+.benefits span{padding:0 9px}
+.products{
+ padding:40px 5%;background:#300617;
+ text-align:center;
+}
+.products h2,.about h2,.contact h2{
+ font-family:'Great Vibes';font-weight:400;
+ font-size:42px;color:#f4d19a;
+}
+.products p,.about p,.contact p{color:#efd5bb;margin:10px}
+.about,.contact{text-align:center;padding:40px 15px;background:#4c0d28}
+.footer{text-align:center;padding:20px;background:#20030e;color:#dfbd93;font-size:12px;line-height:2}
+
+@media(max-width:650px){
+ .header{height:65px;padding:5px 3%}
+ .search{font-size:10px}
+ .logo h2{font-size:29px}
+ .logo p{font-size:6px;letter-spacing:1px}
+ .nav{gap:9px}
+ .nav a{font-size:10px}
+ .cart{font-size:15px}
+ .hero{min-height:350px}
+ .hero-text{width:57%;padding-left:4%}
+ .hero-text h1{font-size:65px}
+ .hero-text p{font-size:13px}
+ .hero-art{width:65%}
+ .hero:after{left:34%;top:45px;font-size:30px}
+ .collection-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .collection{height:115px}
+ .heading h2{font-size:34px}
+ .benefits{font-size:10px;padding:11px 4px;gap:7px}
+ .benefits span{padding:0 4px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<h1>Bismillah Beads</h1>
-<p>Handmade with Love ♡</p>
-</header>
+<div class="topbar">
+✧ Welcome to Bismillah Beads ✧ Handmade with Love ♡
+</div>
 
-<nav>
+<header class="header">
+<div class="search">⌕ Search...</div>
+<div class="logo">
+<h2>Bismillah Beads</h2>
+<p>J E W E L R Y • A C C E S S O R I E S • M O R E</p>
+</div>
+<nav class="nav">
 <a href="#home">Home</a>
-<a href="#products">Products</a>
+<a href="#collections">Collections</a>
 <a href="#about">About</a>
 <a href="#contact">Contact</a>
 </nav>
+<div class="cart">♡</div>
+</header>
 
 <section class="hero" id="home">
-<h2>Welcome to Bismillah Beads!</h2>
-<p>Beautiful Handmade Accessories</p>
-<p>Bracelets | Phone Charms | Keychains | Gajras</p>
+
+<div class="hero-text">
+<h1>Bismillah<br>Beads <span class="butterfly">🦋</span></h1>
+<p>Little Beads, Beautiful Stories ♡</p>
+<a class="explore" href="#collections">Explore Collection →</a>
+</div>
+
+<div class="hero-art">
+<svg viewBox="0 0 750 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="velvet" x2="0" y2="1">
+  <stop stop-color="#db8ca6"/>
+  <stop offset=".5" stop-color="#8d3659"/>
+  <stop offset="1" stop-color="#3b0a23"/>
+ </linearGradient>
+ <radialGradient id="pearl">
+  <stop stop-color="#fff8e6"/>
+  <stop offset=".55" stop-color="#e9c9b0"/>
+  <stop offset="1" stop-color="#a77965"/>
+ </radialGradient>
+ <linearGradient id="gold">
+  <stop stop-color="#fff0b0"/>
+  <stop offset=".5" stop-color="#bd8848"/>
+  <stop offset="1" stop-color="#fff0ba"/>
+ </linearGradient>
+ <radialGradient id="rose">
+  <stop stop-color="#f7a6b9"/>
+  <stop offset=".5" stop-color="#b82e5c"/>
+  <stop offset="1" stop-color="#520b2c"/>
+ </radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+
+<!-- Velvet cushion -->
+<ellipse cx="480" cy="360" rx="270" ry="50" fill="#15020c" opacity=".55" filter="url(#shadow)"/>
+<path d="M240 205 Q280 70 470 95 Q650 90 730 185 L750 380 Q570 420 300 365 Q220 340 240 205" fill="url(#velvet)" stroke="#d78da5" stroke-width="3"/>
+<path d="M270 190 Q370 120 520 145 Q650 160 720 245" fill="none" stroke="#f6b8c7" stroke-width="5" opacity=".3"/>
+<path d="M260 310 Q460 365 700 330" fill="none" stroke="#f9b8c8" stroke-width="4" opacity=".2"/>
+
+<!-- Bracelet loops -->
+<g fill="none" stroke="url(#gold)" stroke-width="3">
+ <ellipse cx="470" cy="240" rx="105" ry="118" transform="rotate(-24 470 240)"/>
+ <ellipse cx="510" cy="240" rx="108" ry="119" transform="rotate(-18 510 240)"/>
+ <ellipse cx="550" cy="245" rx="105" ry="120" transform="rotate(-12 550 245)"/>
+ <ellipse cx="590" cy="248" rx="105" ry="120" transform="rotate(-5 590 248)"/>
+</g>
+
+<!-- Pearl beads -->
+<g fill="url(#pearl)" stroke="#c79a79" stroke-width="1">
+<g>
+<circle cx="380" cy="140" r="8"/><circle cx="400" cy="126" r="8"/>
+<circle cx="423" cy="120" r="8"/><circle cx="447" cy="121" r="8"/>
+<circle cx="470" cy="129" r="8"/><circle cx="491" cy="143" r="8"/>
+<circle cx="508" cy="163" r="8"/><circle cx="520" cy="186" r="8"/>
+<circle cx="525" cy="211" r="8"/><circle cx="523" cy="237" r="8"/>
+<circle cx="515" cy="261" r="8"/><circle cx="500" cy="283" r="8"/>
+<circle cx="479" cy="299" r="8"/><circle cx="456" cy="309" r="8"/>
+<circle cx="432" cy="308" r="8"/><circle cx="409" cy="298" r="8"/>
+<circle cx="391" cy="281" r="8"/><circle cx="378" cy="258" r="8"/>
+<circle cx="372" cy="233" r="8"/><circle cx="373" cy="207" r="8"/>
+<circle cx="377" cy="182" r="8"/><circle cx="380" cy="140" r="8"/>
+</g>
+<g transform="translate(65 7)">
+<circle cx="380" cy="140" r="7"/><circle cx="400" cy="126" r="7"/>
+<circle cx="423" cy="120" r="7"/><circle cx="447" cy="121" r="7"/>
+<circle cx="470" cy="129" r="7"/><circle cx="491" cy="143" r="7"/>
+<circle cx="508" cy="163" r="7"/><circle cx="520" cy="186" r="7"/>
+<circle cx="525" cy="211" r="7"/><circle cx="523" cy="237" r="7"/>
+<circle cx="515" cy="261" r="7"/><circle cx="500" cy="283" r="7"/>
+<circle cx="479" cy="299" r="7"/><circle cx="456" cy="309" r="7"/>
+<circle cx="432" cy="308" r="7"/><circle cx="409" cy="298" r="7"/>
+<circle cx="391" cy="281" r="7"/><circle cx="378" cy="258" r="7"/>
+<circle cx="372" cy="233" r="7"/><circle cx="373" cy="207" r="7"/>
+</g>
+</g>
+
+<!-- Gold flower charms -->
+<g fill="none" stroke="url(#gold)" stroke-width="3">
+<path d="M510 215 Q530 185 548 215 Q580 230 550 245 Q535 278 515 247 Q480 230 510 215Z"/>
+<circle cx="530" cy="231" r="8" fill="url(#pearl)"/>
+<path d="M590 165 Q610 140 628 165 Q652 182 628 197 Q610 225 590 198 Q565 182 590 165Z"/>
+<circle cx="610" cy="182" r="8" fill="url(#pearl)"/>
+</g>
+
+<!-- Hanging heart charm -->
+<path d="M570 300 Q570 284 585 285 Q600 286 600 302 Q600 286 616 285 Q632 288 624 306 Q614 325 600 339 Q584 325 570 300Z" fill="#c69a60" stroke="#ffe2ad" stroke-width="3"/>
+<path d="M582 301 Q580 292 590 293" fill="none" stroke="#fff1d1" stroke-width="2"/>
+
+<!-- Rose -->
+<g transform="translate(680 340)">
+<circle r="58" fill="url(#rose)"/>
+<path d="M-40 5 Q-58 -38 -10 -45 Q22 -65 43 -25 Q64 8 30 34 Q0 65 -40 5" fill="#a21e4c"/>
+<path d="M-35 -12 Q-15 -55 12 -27 Q40 -4 9 15 Q-20 36 -35 -12" fill="#e35d83"/>
+<path d="M-20 -10 Q-7 -30 15 -14 Q28 2 4 16 Q-20 16 -20 -10" fill="#f5a0ae"/>
+<path d="M0 4 Q-10 -10 8 -17 Q25 -15 18 3 Q10 15 0 4" fill="#7e1237"/>
+<path d="M-8 45 Q-35 85 -64 72 Q-35 38 -8 45" fill="#38643a"/>
+</g>
+
+<!-- Flower details -->
+<g fill="#f3c5d1">
+<circle cx="325" cy="315" r="9"/><circle cx="340" cy="305" r="8"/>
+<circle cx="355" cy="317" r="9"/><circle cx="340" cy="330" r="8"/>
+<circle cx="340" cy="317" r="5" fill="#e5bc70"/>
+</g>
+<g fill="#eac88b">
+<circle cx="650" cy="80" r="3"/><circle cx="630" cy="100" r="3"/>
+<circle cx="680" cy="112" r="3"/><circle cx="700" cy="88" r="3"/>
+</g>
+</svg>
+</div>
+
+<div class="sparkle s1">✦</div>
+<div class="sparkle s2">✧</div>
+<div class="sparkle s3">✦</div>
+</section>
+
+<section class="section" id="collections">
+<div class="heading">
+<h2>Our Collections</h2>
+<p>Handmade with Love ♡</p>
+<div class="line">✦ ───────────── ✦</div>
+</div>
+
+<div class="collection-grid">
+
+<div class="collection">
+<svg viewBox="0 0 200 130">
+<ellipse cx="100" cy="65" rx="62" ry="32" fill="none" stroke="#e7c99d" stroke-width="7"/>
+<ellipse cx="100" cy="65" rx="50" ry="22" fill="none" stroke="#f8e4cb" stroke-width="5"/>
+<g fill="#fff0dc">
+<circle cx="45" cy="62" r="6"/><circle cx="60" cy="40" r="6"/>
+<circle cx="85" cy="34" r="6"/><circle cx="110" cy="34" r="6"/>
+<circle cx="135" cy="40" r="6"/><circle cx="155" cy="61" r="6"/>
+<circle cx="140" cy="87" r="6"/><circle cx="110" cy="96" r="6"/>
+<circle cx="80" cy="94" r="6"/>
+</g>
+</svg>
+<a href="#products">♡ Bracelets →</a>
+</div>
+
+<div class="collection">
+<svg viewBox="0 0 200 130">
+<path d="M65 35 Q100 10 135 35 Q165 70 100 100 Q35 70 65 35Z" fill="none" stroke="#f4d3a2" stroke-width="4"/>
+<path d="M100 23 Q65 55 100 92 Q135 55 100 23" fill="none" stroke="#f4d3a2" stroke-width="4"/>
+<circle cx="100" cy="45" r="10" fill="#f6d8a6"/>
+<path d="M90 92 L100 108 L110 92" fill="none" stroke="#e8c18a" stroke-width="4"/>
+</svg>
+<a href="#products">♡ Phone Charms →</a>
+</div>
+
+<div class="collection">
+<svg viewBox="0 0 200 130">
+<g fill="#f6d4d0" stroke="#dba4a3">
+<circle cx="75" cy="60" r="18"/><circle cx="100" cy="39" r="17"/>
+<circle cx="126" cy="61" r="18"/><circle cx="100" cy="80" r="18"/>
+<circle cx="100" cy="60" r="9" fill="#e8bf74"/>
+</g>
+<path d="M55 95 Q100 120 145 95" fill="none" stroke="#688c52" stroke-width="5"/>
+</svg>
+<a href="#products">✿ Gajra Collection →</a>
+</div>
+
+<div class="collection">
+<svg viewBox="0 0 200 130">
+<circle cx="100" cy="33" r="19" fill="none" stroke="#e9c68e" stroke-width="5"/>
+<path d="M100 52 L100 65" stroke="#e9c68e" stroke-width="4"/>
+<path d="M100 62 Q80 38 65 60 Q55 80 100 107 Q145 80 135 60 Q120 38 100 62Z" fill="#e5b4c3" stroke="#f3d6a2" stroke-width="3"/>
+<circle cx="100" cy="75" r="8" fill="#f8e4bc"/>
+</svg>
+<a href="#products">♡ Keychains →</a>
+</div>
+
+</div>
 </section>
 
 <section class="products" id="products">
-<h2>Our Collection</h2>
-
-<div class="product">
-<h3>Handmade Bracelets</h3>
-<p>Beautiful bracelets made with love.</p>
-<p class="price">Starting from Rs. 200</p>
-</div>
-
-<div class="product">
-<h3>Phone Charms</h3>
-<p>Make your phone more beautiful!</p>
-<p class="price">Starting from Rs. 600</p>
-</div>
-
-<div class="product">
-<h3>Gajra Collection</h3>
-<p>Beautiful handmade gajras.</p>
-<p class="price">Starting from Rs. 500</p>
-</div>
-
-<div class="product">
-<h3>Keychains</h3>
-<p>Cute handmade keychains.</p>
-<p class="price">Starting from Rs. 400</p>
-</div>
+<h2>Our Products</h2>
+<p>Your handmade collection will appear here.</p>
 </section>
 
-<section class="hero" id="about">
+<section class="about" id="about">
 <h2>About Bismillah Beads</h2>
-<p>We create handmade accessories with love and creativity.</p>
+<p>Little Beads, Beautiful Stories. Every creation is made with love and care. ♡</p>
 </section>
 
-<section class="hero" id="contact">
+<section class="contact" id="contact">
 <h2>Contact Us</h2>
 <p>For orders and inquiries, contact us on WhatsApp.</p>
-<p>WhatsApp: Add your number soon!</p>
 </section>
 
-<footer>
-<p>© 2026 Bismillah Beads</p>
-<p>Handmade with Love ♡</p>
+<div class="benefits">
+<span>◇ Premium Quality</span>
+<span>♙ Perfect for Gifting</span>
+<span>♡ Made with Love</span>
+<span>♧ Fast Delivery</span>
+</div>
+
+<footer class="footer">
+© 2026 Bismillah Beads<br>
+Handmade with Love ♡
 </footer>
 
 </body>
