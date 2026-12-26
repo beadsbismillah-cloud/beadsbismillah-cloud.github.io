@@ -882,5 +882,22 @@ footer { padding: 42px 0 22px; color: #e7d0c3; background: var(--wine-950); }
     renderProducts();
     renderCart();
   </script>
+  
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBOQC44PE2xOi_RZ3vCA44Bc7x_p_S3FTI",
+    authDomain: "bismillahbeads-6a282.firebaseapp.com",
+    projectId: "bismillahbeads-6a282",
+    storageBucket: "bismillahbeads-6a282.firebasestorage.app",
+    messagingSenderId: "937683240772",
+    appId: "1:937683240772:web:9a300f0c4f2d145187b911"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  console.log("Firebase Connected!");
+</script>
+
 </body>
 </html>
