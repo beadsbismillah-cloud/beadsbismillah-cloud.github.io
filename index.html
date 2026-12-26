@@ -1,392 +1,237 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bismillah Beads | Handmade with Love</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3a1022">
+  <meta name="description" content="Discover handmade bracelets, phone charms, gajra accessories and keepsakes at Bismillah Beads.">
+  <title>Bismillah Beads — Little Beads, Beautiful Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine-950: #210813;
+      --wine-900: #2d0b19;
+      --wine-800: #3b1023;
+      --wine-700: #54172f;
+      --wine-600: #702341;
+      --rose: #b86b7d;
+      --rose-soft: #f0d8d5;
+      --cream: #fff8f0;
+      --cream-deep: #f6e9dc;
+      --gold: #d6ad72;
+      --gold-light: #f3d8a8;
+      --ink: #3a1825;
+      --muted: #8f7478;
+      --serif: 'Playfair Display', Georgia, serif;
+      --script: 'Great Vibes', cursive;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(31, 5, 17, .18);
+    }
 
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:#390719;color:#f8dfb5;font-family:'Cormorant Garamond',serif}
-:root{--gold:#edca91;--wine:#490b26;--pink:#bd6683}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    body.no-scroll { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .23em; text-transform: uppercase; }
 
-.topbar{
- height:27px;text-align:center;background:#310516;
- border-bottom:1px solid #a7794d;
- color:#e9c18b;font-size:11px;letter-spacing:1px;
- display:flex;align-items:center;justify-content:center;
-}
-.header{
- height:75px;padding:8px 3%;
- display:flex;align-items:center;justify-content:space-between;
- background:linear-gradient(90deg,#300617,#590f2e,#300617);
- border-bottom:1px solid #a9794d;
- position:relative;z-index:5;
-}
-.search{font-size:13px;color:#f5d5a0}
-.logo{text-align:center}
-.logo h2{font-family:'Great Vibes';font-size:43px;font-weight:400;color:#f6d8a4}
-.logo p{font-size:8px;letter-spacing:3px;color:#e5c69e}
-.nav{display:flex;gap:17px}
-.nav a{color:#f5d7a8;text-decoration:none;font-size:12px}
-.nav a:hover{color:white}
-.cart{font-size:19px;color:#f4d59f}
+    .announcement {
+      min-height: 31px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 7px 16px; background: var(--wine-950); color: var(--gold-light);
+      font-size: 10px; letter-spacing: .12em; text-align: center;
+    }
+    .announcement span { color: #e9b3bb; }
 
-.hero{
- min-height:380px;position:relative;overflow:hidden;
- display:flex;align-items:center;
- background:
- radial-gradient(ellipse at 80% 60%,#a33b60 0%,transparent 40%),
- radial-gradient(ellipse at 10% 80%,#83163c 0%,transparent 50%),
- linear-gradient(120deg,#330617,#6e1235,#360719);
- border-bottom:1px solid #c79a64;
-}
-.hero:before{
- content:"";position:absolute;inset:0;
- background:
- repeating-linear-gradient(155deg,transparent 0 85px,#ffffff08 90px,transparent 105px),
- radial-gradient(ellipse at 30% 0%,#a74a6a44,transparent 50%);
-}
-.hero:after{
- content:"✧";position:absolute;top:50px;left:30%;
- color:#ffe3a6;font-size:42px;
- text-shadow:0 0 15px #ffdb82,0 0 30px #ffcf70;
-}
-.hero-text{
- position:relative;z-index:2;width:46%;
- padding:25px 0 25px 5%;
-}
-.hero-text h1{
- font-family:'Great Vibes';font-size:clamp(65px,8vw,100px);
- font-weight:400;line-height:.95;color:#f6d59c;
- text-shadow:0 3px 15px #e5a85d;
-}
-.hero-text .butterfly{font-size:35px}
-.hero-text p{font-style:italic;color:#f5d7bd;font-size:16px;margin:18px 0}
-.explore{
- display:inline-block;padding:9px 25px;border-radius:30px;
- border:1px solid #e5bd83;color:#f9dca8;
- background:#5b102d;text-decoration:none;font-size:13px;
-}
-.explore:hover{background:#e8c38c;color:#41091f}
-.hero-art{
- position:absolute;right:0;top:0;width:58%;height:100%;
-}
-.hero-art svg{width:100%;height:100%}
-.sparkle{
- position:absolute;color:#ffe4a5;
- text-shadow:0 0 12px #fff0b0;
- animation:shine 2s infinite alternate;
-}
-.s1{right:36%;top:16%;font-size:28px}
-.s2{right:10%;top:27%;font-size:22px}
-.s3{right:45%;bottom:15%;font-size:18px}
-@keyframes shine{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
+    .site-header {
+      position: sticky; top: 0; z-index: 30; color: var(--cream);
+      background: rgba(48, 12, 28, .96); border-bottom: 1px solid rgba(214, 173, 114, .35);
+      backdrop-filter: blur(14px);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; flex-direction: column; text-decoration: none; line-height: .95; white-space: nowrap; }
+    .brand-name { color: var(--gold-light); font: 38px var(--script); }
+    .brand-sub { margin-top: 5px; color: #d4ac9f; font: 8px var(--sans); letter-spacing: .28em; text-align: center; text-transform: uppercase; }
+    .main-nav { display: flex; align-items: center; gap: clamp(17px, 3vw, 35px); }
+    .main-nav a { color: #f8e8dd; font-size: 11px; letter-spacing: .07em; text-decoration: none; transition: color .2s; }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--gold-light); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { position: relative; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(243,216,168,.3); border-radius: 50%; color: var(--gold-light); background: transparent; cursor: pointer; }
+    .icon-btn:hover { background: rgba(243,216,168,.1); }
+    .cart-count { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center; border-radius: 99px; background: var(--gold); color: var(--wine-950); font-size: 9px; font-weight: 700; }
+    .menu-toggle { display: none; }
 
-.section{
- background:linear-gradient(180deg,#570d2b,#390719);
- padding:12px 5% 25px;
-}
-.heading{text-align:center;margin-bottom:15px}
-.heading h2{
- font-family:'Great Vibes';font-weight:400;
- font-size:39px;color:#f4d19a;
-}
-.heading p{font-size:11px;color:#e8c3a0}
-.heading .line{color:#e9bc80;font-size:13px;margin-top:2px}
+    .hero {
+      position: relative; isolation: isolate; min-height: 555px; overflow: hidden; display: grid; align-items: center;
+      color: var(--cream); background: #3a0d22;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -2;
+      background: url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=2000&q=88') center 46% / cover no-repeat;
+      opacity: .76; transform: scale(1.015);
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(37, 6, 19, .97) 0%, rgba(57, 10, 30, .88) 39%, rgba(57, 10, 30, .34) 75%, rgba(37, 6, 19, .2) 100%),
+                  linear-gradient(0deg, rgba(35, 7, 19, .3), transparent 45%);
+    }
+    .hero-inner { padding-block: 88px 95px; }
+    .hero-copy { max-width: 610px; }
+    .hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--gold-light); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; }
+    .hero-kicker::before { content: ''; width: 35px; height: 1px; background: var(--gold); }
+    .hero h1 { margin: 0; color: var(--gold-light); font: 400 clamp(68px, 10vw, 116px)/.88 var(--script); text-shadow: 0 5px 24px rgba(0,0,0,.25); }
+    .hero h1 span { display: block; padding-left: 57px; }
+    .hero-description { max-width: 420px; margin: 26px 0 0; color: #f3dcd2; font: 14px/1.9 var(--serif); }
+    .hero-line { margin-top: 9px; color: #e9c08f; font: italic 13px var(--serif); letter-spacing: .04em; }
+    .hero-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 22px; border: 1px solid transparent; border-radius: 99px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-gold { color: var(--wine-950); background: linear-gradient(120deg, #f4d9a8, #c99559); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+    .button-outline { color: var(--cream); border-color: rgba(243,216,168,.65); background: rgba(51, 10, 27, .22); }
+    .hero-note { position: absolute; right: max(24px, calc((100vw - 1160px)/2)); bottom: 30px; color: #f3d4ba; font: 12px var(--script); letter-spacing: .03em; }
 
-.collection-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-}
-.collection{
- height:130px;position:relative;overflow:hidden;
- border:1px solid #d9b17c;border-radius:11px;
- background:linear-gradient(145deg,#a34a69,#4a0c26);
- display:flex;align-items:center;justify-content:center;
-}
-.collection svg{width:100%;height:100%;position:absolute;inset:0}
-.collection:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#37071ddd,transparent 70%);
-}
-.collection a{
- position:absolute;z-index:2;bottom:9px;
- color:#ffe1a8;text-decoration:none;
- border:1px solid #c79b68;background:#590e2b;
- border-radius:20px;padding:5px 15px;font-size:12px;
- white-space:nowrap;
-}
-.collection:hover{box-shadow:0 0 17px #e9bd8055;transform:translateY(-3px)}
+    .trust-strip { background: var(--wine-950); color: var(--gold-light); border-block: 1px solid rgba(214,173,114,.55); }
+    .trust-inner { min-height: 67px; display: grid; grid-template-columns: repeat(4,1fr); align-items: center; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 8px; border-right: 1px solid rgba(214,173,114,.3); font-size: 10px; letter-spacing: .06em; text-align: center; }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon { color: var(--gold); font-size: 17px; }
 
-.benefits{
- margin:0 4%;padding:13px 10px;
- border:1px solid #d4a974;border-radius:35px;
- display:flex;justify-content:space-around;flex-wrap:wrap;
- gap:10px;background:linear-gradient(90deg,#480b24,#761b3d,#480b24);
- color:#f4d49d;font-size:13px;
-}
-.benefits span{padding:0 9px}
-.products{
- padding:40px 5%;background:#300617;
- text-align:center;
-}
-.products h2,.about h2,.contact h2{
- font-family:'Great Vibes';font-weight:400;
- font-size:42px;color:#f4d19a;
-}
-.products p,.about p,.contact p{color:#efd5bb;margin:10px}
-.about,.contact{text-align:center;padding:40px 15px;background:#4c0d28}
-.footer{text-align:center;padding:20px;background:#20030e;color:#dfbd93;font-size:12px;line-height:2}
+    .section { padding: 88px 0; }
+    .section-heading { margin-bottom: 36px; text-align: center; }
+    .section-heading .eyebrow { color: #a16b5b; }
+    .section-heading h2 { margin: 7px 0 8px; color: var(--wine-800); font: 400 clamp(43px, 6vw, 58px)/1.05 var(--script); }
+    .section-heading p { margin: 0; color: var(--muted); font: 12px var(--serif); }
+    .heading-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px auto 0; color: #b98b5d; }
+    .heading-ornament::before, .heading-ornament::after { content: ''; width: 44px; height: 1px; background: #d9b98e; }
 
-@media(max-width:650px){
- .header{height:65px;padding:5px 3%}
- .search{font-size:10px}
- .logo h2{font-size:29px}
- .logo p{font-size:6px;letter-spacing:1px}
- .nav{gap:9px}
- .nav a{font-size:10px}
- .cart{font-size:15px}
- .hero{min-height:350px}
- .hero-text{width:57%;padding-left:4%}
- .hero-text h1{font-size:65px}
- .hero-text p{font-size:13px}
- .hero-art{width:65%}
- .hero:after{left:34%;top:45px;font-size:30px}
- .collection-grid{grid-template-columns:repeat(2,1fr);gap:9px}
- .collection{height:115px}
- .heading h2{font-size:34px}
- .benefits{font-size:10px;padding:11px 4px;gap:7px}
- .benefits span{padding:0 4px}
-}
-</style>
-</head>
+    .collections-section { background: linear-gradient(180deg, #fff8f0, #f8ece4); }
+    .collection-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .collection-card { position: relative; min-height: 260px; display: flex; align-items: end; overflow: hidden; border: 1px solid #dfc2a2; border-radius: 7px; color: white; text-decoration: none; background: var(--wine-700); box-shadow: 0 9px 24px rgba(66,25,39,.08); }
+    .collection-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .collection-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(37,7,20,.91), rgba(43,8,23,.06) 75%); }
+    .collection-card:hover img { transform: scale(1.07); }
+    .collection-text { position: relative; z-index: 1; width: 100%; padding: 20px 16px; text-align: center; }
+    .collection-text small { color: #f0d3ad; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .collection-text h3 { margin: 5px 0 0; color: #fff2df; font: 400 25px var(--script); }
 
-<body>
+    .shop-section { background: #fffaf6; }
+    .shop-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 25px; }
+    .filter-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-btn { padding: 9px 14px; border: 1px solid #e5d4c6; border-radius: 99px; color: #79545d; background: transparent; font-size: 10px; cursor: pointer; transition: .2s; }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--wine-700); color: white; background: var(--wine-700); }
+    .search-box { width: min(230px, 100%); position: relative; }
+    .search-box input { width: 100%; height: 38px; padding: 0 13px 0 36px; outline: none; border: 1px solid #e5d4c6; border-radius: 99px; color: var(--ink); background: white; font-size: 11px; }
+    .search-box input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(184,107,125,.12); }
+    .search-symbol { position: absolute; left: 13px; top: 10px; color: #9a7e7d; font-size: 14px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+    .product-card { position: relative; overflow: hidden; border: 1px solid #ecdcd0; border-radius: 8px; background: white; transition: transform .25s, box-shadow .25s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .product-image-wrap { position: relative; aspect-ratio: 1 / 1.06; overflow: hidden; background: #f1e0dc; }
+    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .product-card:hover .product-image { transform: scale(1.045); }
+    .product-tag { position: absolute; top: 12px; left: 12px; padding: 6px 9px; border-radius: 99px; color: var(--wine-800); background: rgba(255,248,240,.92); font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .product-info { padding: 15px 15px 16px; }
+    .product-category { color: #a17875; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+    .product-title { margin: 6px 0 5px; color: var(--wine-800); font: 500 17px var(--serif); }
+    .product-description { min-height: 34px; margin: 0; color: #8c7776; font-size: 10px; line-height: 1.6; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0e6df; }
+    .product-price { color: var(--wine-700); font: 600 14px var(--serif); white-space: nowrap; }
+    .add-btn { padding: 9px 12px; border: 0; border-radius: 99px; color: white; background: var(--wine-700); font-size: 9px; font-weight: 700; letter-spacing: .06em; cursor: pointer; }
+    .add-btn:hover { background: var(--wine-950); }
+    .empty-state { grid-column: 1/-1; padding: 55px 20px; border: 1px dashed #d9bdad; border-radius: 8px; color: #856a70; text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 7px; color: var(--wine-800); font: 26px var(--script); }
+    .shop-note { margin: 20px 0 0; color: #9a8582; font-size: 10px; text-align: center; }
 
-<div class="topbar">
-✧ Welcome to Bismillah Beads ✧ Handmade with Love ♡
-</div>
+    .story-section { position: relative; overflow: hidden; color: var(--cream); background: linear-gradient(110deg, #3a0e22, #681f3b); }
+    .story-section::before { content: '✧'; position: absolute; right: 7%; top: -45px; color: rgba(243,216,168,.09); font: 280px var(--serif); }
+    .story-inner { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .story-art { min-height: 350px; position: relative; border: 1px solid rgba(243,216,168,.58); border-radius: 48% 48% 7px 7px; background: linear-gradient(145deg, rgba(243,216,168,.16), rgba(255,255,255,.02)), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=85') center/cover; box-shadow: 18px 18px 0 rgba(214,173,114,.12); }
+    .story-copy .eyebrow { color: var(--gold-light); }
+    .story-copy h2 { margin: 9px 0 17px; color: var(--gold-light); font: 400 55px/1 var(--script); }
+    .story-copy p { max-width: 520px; margin: 0 0 13px; color: #f1dcd7; font: 13px/2 var(--serif); }
+    .signature { margin-top: 18px; color: var(--gold-light); font: 30px var(--script); }
 
-<header class="header">
-<div class="search">⌕ Search...</div>
-<div class="logo">
-<h2>Bismillah Beads</h2>
-<p>J E W E L R Y • A C C E S S O R I E S • M O R E</p>
-</div>
-<nav class="nav">
-<a href="#home">Home</a>
-<a href="#collections">Collections</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
-<div class="cart">♡</div>
-</header>
+    .contact-section { background: #f8eee7; text-align: center; }
+    .contact-card { max-width: 760px; margin: auto; padding: 44px 28px; border: 1px solid #dfc5a8; border-radius: 9px; background: #fffaf6; box-shadow: 0 12px 35px rgba(60,20,34,.06); }
+    .contact-card h2 { margin: 7px 0 12px; color: var(--wine-800); font: 400 49px var(--script); }
+    .contact-card p { max-width: 520px; margin: 0 auto 22px; color: #846e70; font: 12px/1.9 var(--serif); }
+    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 
-<section class="hero" id="home">
+    footer { padding: 42px 0 22px; color: #e7d0c3; background: var(--wine-950); }
+    .footer-main { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding-bottom: 30px; }
+    .footer-brand .brand-name { font-size: 42px; }
+    .footer-brand p { max-width: 300px; color: #bfa5a0; font-size: 11px; line-height: 1.8; }
+    .footer-col h3 { margin: 6px 0 15px; color: var(--gold-light); font: 500 15px var(--serif); }
+    .footer-col a, .footer-col button { display: block; margin: 9px 0; padding: 0; border: 0; color: #cbb3aa; background: none; font-size: 10px; text-decoration: none; cursor: pointer; }
+    .footer-col a:hover, .footer-col button:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 18px; border-top: 1px solid rgba(214,173,114,.23); color: #a88e89; font-size: 9px; }
 
-<div class="hero-text">
-<h1>Bismillah<br>Beads <span class="butterfly">🦋</span></h1>
-<p>Little Beads, Beautiful Stories ♡</p>
-<a class="explore" href="#collections">Explore Collection →</a>
-</div>
+    /* Cart drawer and store manager */
+    .overlay { position: fixed; inset: 0; z-index: 80; display: none; background: rgba(22,4,12,.65); backdrop-filter: blur(3px); }
+    .overlay.open { display: block; }
+    .cart-drawer { position: absolute; top: 0; right: 0; width: min(440px, 100%); height: 100%; display: flex; flex-direction: column; padding: 24px; color: var(--ink); background: var(--cream); box-shadow: -15px 0 45px rgba(0,0,0,.2); transform: translateX(100%); transition: transform .3s ease; }
+    .overlay.open .cart-drawer { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid #e7d7ca; }
+    .drawer-head h2 { margin: 0; color: var(--wine-800); font: 30px var(--script); }
+    .close-btn { width: 35px; height: 35px; border: 1px solid #e1cfc2; border-radius: 50%; color: var(--wine-800); background: transparent; font-size: 17px; cursor: pointer; }
+    .cart-items { flex: 1; overflow: auto; padding-block: 12px; }
+    .cart-line { display: grid; grid-template-columns: 66px 1fr auto; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid #eee2d9; }
+    .cart-line img { width: 66px; height: 72px; border-radius: 5px; object-fit: cover; background: #ead7d1; }
+    .cart-line h3 { margin: 0 0 5px; color: var(--wine-800); font: 15px var(--serif); }
+    .cart-line small { color: #987d7b; font-size: 10px; }
+    .qty-control { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-control button { width: 23px; height: 23px; border: 1px solid #decbbb; border-radius: 50%; color: var(--wine-800); background: white; cursor: pointer; }
+    .cart-remove { border: 0; color: #a75c6a; background: transparent; font-size: 10px; cursor: pointer; }
+    .cart-summary { padding-top: 17px; border-top: 1px solid #e7d7ca; }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--wine-800); font: 600 17px var(--serif); }
+    .checkout-btn { width: 100%; }
+    .fine-print { margin: 12px 0 0; color: #9b8581; font-size: 9px; line-height: 1.6; text-align: center; }
 
-<div class="hero-art">
-<svg viewBox="0 0 750 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="velvet" x2="0" y2="1">
-  <stop stop-color="#db8ca6"/>
-  <stop offset=".5" stop-color="#8d3659"/>
-  <stop offset="1" stop-color="#3b0a23"/>
- </linearGradient>
- <radialGradient id="pearl">
-  <stop stop-color="#fff8e6"/>
-  <stop offset=".55" stop-color="#e9c9b0"/>
-  <stop offset="1" stop-color="#a77965"/>
- </radialGradient>
- <linearGradient id="gold">
-  <stop stop-color="#fff0b0"/>
-  <stop offset=".5" stop-color="#bd8848"/>
-  <stop offset="1" stop-color="#fff0ba"/>
- </linearGradient>
- <radialGradient id="rose">
-  <stop stop-color="#f7a6b9"/>
-  <stop offset=".5" stop-color="#b82e5c"/>
-  <stop offset="1" stop-color="#520b2c"/>
- </radialGradient>
- <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
+    .modal { position: fixed; inset: 0; z-index: 90; display: none; overflow-y: auto; padding: 22px; background: rgba(22,4,12,.72); backdrop-filter: blur(4px); }
+    .modal.open { display: block; }
+    .modal-card { width: min(680px, 100%); margin: 25px auto; padding: 25px; border: 1px solid #dfc3a5; border-radius: 12px; color: var(--ink); background: var(--cream); box-shadow: var(--shadow); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 17px; }
+    .modal-header h2 { margin: 0; color: var(--wine-800); font: 34px var(--script); }
+    .admin-warning { margin: 0 0 18px; padding: 11px 13px; border-left: 3px solid #c18e5c; color: #7b5f61; background: #f5e9dc; font-size: 10px; line-height: 1.6; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { display: block; margin-bottom: 6px; color: #72515a; font-size: 10px; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 41px; padding: 10px 12px; outline: none; border: 1px solid #dfcbbb; border-radius: 6px; color: var(--ink); background: white; font-size: 11px; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(184,107,125,.12); }
+    .admin-submit { border: 0; }
+    .admin-list { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e7d7ca; }
+    .admin-list h3 { margin: 0 0 10px; color: var(--wine-800); font: 20px var(--serif); }
+    .admin-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee2d9; }
+    .admin-row strong { display: block; color: var(--wine-800); font: 13px var(--serif); }
+    .admin-row small { color: #947b78; font-size: 9px; }
+    .admin-row-actions { display: flex; gap: 6px; }
+    .small-action { padding: 7px 10px; border: 1px solid #dcc6b8; border-radius: 5px; color: var(--wine-800); background: white; font-size: 9px; cursor: pointer; }
+    .small-action.delete { color: #a34255; }
+    .toast { position: fixed; z-index: 120; left: 50%; bottom: 24px; max-width: calc(100% - 32px); padding: 12px 17px; border: 1px solid rgba(243,216,168,.35); border-radius: 99px; color: var(--cream); background: var(--wine-950); box-shadow: var(--shadow); font-size: 11px; opacity: 0; pointer-events: none; transform: translate(-50%, 15px); transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-<!-- Velvet cushion -->
-<ellipse cx="480" cy="360" rx="270" ry="50" fill="#15020c" opacity=".55" filter="url(#shadow)"/>
-<path d="M240 205 Q280 70 470 95 Q650 90 730 185 L750 380 Q570 420 300 365 Q220 340 240 205" fill="url(#velvet)" stroke="#d78da5" stroke-width="3"/>
-<path d="M270 190 Q370 120 520 145 Q650 160 720 245" fill="none" stroke="#f6b8c7" stroke-width="5" opacity=".3"/>
-<path d="M260 310 Q460 365 700 330" fill="none" stroke="#f9b8c8" stroke-width="4" opacity=".2"/>
-
-<!-- Bracelet loops -->
-<g fill="none" stroke="url(#gold)" stroke-width="3">
- <ellipse cx="470" cy="240" rx="105" ry="118" transform="rotate(-24 470 240)"/>
- <ellipse cx="510" cy="240" rx="108" ry="119" transform="rotate(-18 510 240)"/>
- <ellipse cx="550" cy="245" rx="105" ry="120" transform="rotate(-12 550 245)"/>
- <ellipse cx="590" cy="248" rx="105" ry="120" transform="rotate(-5 590 248)"/>
-</g>
-
-<!-- Pearl beads -->
-<g fill="url(#pearl)" stroke="#c79a79" stroke-width="1">
-<g>
-<circle cx="380" cy="140" r="8"/><circle cx="400" cy="126" r="8"/>
-<circle cx="423" cy="120" r="8"/><circle cx="447" cy="121" r="8"/>
-<circle cx="470" cy="129" r="8"/><circle cx="491" cy="143" r="8"/>
-<circle cx="508" cy="163" r="8"/><circle cx="520" cy="186" r="8"/>
-<circle cx="525" cy="211" r="8"/><circle cx="523" cy="237" r="8"/>
-<circle cx="515" cy="261" r="8"/><circle cx="500" cy="283" r="8"/>
-<circle cx="479" cy="299" r="8"/><circle cx="456" cy="309" r="8"/>
-<circle cx="432" cy="308" r="8"/><circle cx="409" cy="298" r="8"/>
-<circle cx="391" cy="281" r="8"/><circle cx="378" cy="258" r="8"/>
-<circle cx="372" cy="233" r="8"/><circle cx="373" cy="207" r="8"/>
-<circle cx="377" cy="182" r="8"/><circle cx="380" cy="140" r="8"/>
-</g>
-<g transform="translate(65 7)">
-<circle cx="380" cy="140" r="7"/><circle cx="400" cy="126" r="7"/>
-<circle cx="423" cy="120" r="7"/><circle cx="447" cy="121" r="7"/>
-<circle cx="470" cy="129" r="7"/><circle cx="491" cy="143" r="7"/>
-<circle cx="508" cy="163" r="7"/><circle cx="520" cy="186" r="7"/>
-<circle cx="525" cy="211" r="7"/><circle cx="523" cy="237" r="7"/>
-<circle cx="515" cy="261" r="7"/><circle cx="500" cy="283" r="7"/>
-<circle cx="479" cy="299" r="7"/><circle cx="456" cy="309" r="7"/>
-<circle cx="432" cy="308" r="7"/><circle cx="409" cy="298" r="7"/>
-<circle cx="391" cy="281" r="7"/><circle cx="378" cy="258" r="7"/>
-<circle cx="372" cy="233" r="7"/><circle cx="373" cy="207" r="7"/>
-</g>
-</g>
-
-<!-- Gold flower charms -->
-<g fill="none" stroke="url(#gold)" stroke-width="3">
-<path d="M510 215 Q530 185 548 215 Q580 230 550 245 Q535 278 515 247 Q480 230 510 215Z"/>
-<circle cx="530" cy="231" r="8" fill="url(#pearl)"/>
-<path d="M590 165 Q610 140 628 165 Q652 182 628 197 Q610 225 590 198 Q565 182 590 165Z"/>
-<circle cx="610" cy="182" r="8" fill="url(#pearl)"/>
-</g>
-
-<!-- Hanging heart charm -->
-<path d="M570 300 Q570 284 585 285 Q600 286 600 302 Q600 286 616 285 Q632 288 624 306 Q614 325 600 339 Q584 325 570 300Z" fill="#c69a60" stroke="#ffe2ad" stroke-width="3"/>
-<path d="M582 301 Q580 292 590 293" fill="none" stroke="#fff1d1" stroke-width="2"/>
-
-<!-- Rose -->
-<g transform="translate(680 340)">
-<circle r="58" fill="url(#rose)"/>
-<path d="M-40 5 Q-58 -38 -10 -45 Q22 -65 43 -25 Q64 8 30 34 Q0 65 -40 5" fill="#a21e4c"/>
-<path d="M-35 -12 Q-15 -55 12 -27 Q40 -4 9 15 Q-20 36 -35 -12" fill="#e35d83"/>
-<path d="M-20 -10 Q-7 -30 15 -14 Q28 2 4 16 Q-20 16 -20 -10" fill="#f5a0ae"/>
-<path d="M0 4 Q-10 -10 8 -17 Q25 -15 18 3 Q10 15 0 4" fill="#7e1237"/>
-<path d="M-8 45 Q-35 85 -64 72 Q-35 38 -8 45" fill="#38643a"/>
-</g>
-
-<!-- Flower details -->
-<g fill="#f3c5d1">
-<circle cx="325" cy="315" r="9"/><circle cx="340" cy="305" r="8"/>
-<circle cx="355" cy="317" r="9"/><circle cx="340" cy="330" r="8"/>
-<circle cx="340" cy="317" r="5" fill="#e5bc70"/>
-</g>
-<g fill="#eac88b">
-<circle cx="650" cy="80" r="3"/><circle cx="630" cy="100" r="3"/>
-<circle cx="680" cy="112" r="3"/><circle cx="700" cy="88" r="3"/>
-</g>
-</svg>
-</div>
-
-<div class="sparkle s1">✦</div>
-<div class="sparkle s2">✧</div>
-<div class="sparkle s3">✦</div>
-</section>
-
-<section class="section" id="collections">
-<div class="heading">
-<h2>Our Collections</h2>
-<p>Handmade with Love ♡</p>
-<div class="line">✦ ───────────── ✦</div>
-</div>
-
-<div class="collection-grid">
-
-<div class="collection">
-<svg viewBox="0 0 200 130">
-<ellipse cx="100" cy="65" rx="62" ry="32" fill="none" stroke="#e7c99d" stroke-width="7"/>
-<ellipse cx="100" cy="65" rx="50" ry="22" fill="none" stroke="#f8e4cb" stroke-width="5"/>
-<g fill="#fff0dc">
-<circle cx="45" cy="62" r="6"/><circle cx="60" cy="40" r="6"/>
-<circle cx="85" cy="34" r="6"/><circle cx="110" cy="34" r="6"/>
-<circle cx="135" cy="40" r="6"/><circle cx="155" cy="61" r="6"/>
-<circle cx="140" cy="87" r="6"/><circle cx="110" cy="96" r="6"/>
-<circle cx="80" cy="94" r="6"/>
-</g>
-</svg>
-<a href="#products">♡ Bracelets →</a>
-</div>
-
-<div class="collection">
-<svg viewBox="0 0 200 130">
-<path d="M65 35 Q100 10 135 35 Q165 70 100 100 Q35 70 65 35Z" fill="none" stroke="#f4d3a2" stroke-width="4"/>
-<path d="M100 23 Q65 55 100 92 Q135 55 100 23" fill="none" stroke="#f4d3a2" stroke-width="4"/>
-<circle cx="100" cy="45" r="10" fill="#f6d8a6"/>
-<path d="M90 92 L100 108 L110 92" fill="none" stroke="#e8c18a" stroke-width="4"/>
-</svg>
-<a href="#products">♡ Phone Charms →</a>
-</div>
-
-<div class="collection">
-<svg viewBox="0 0 200 130">
-<g fill="#f6d4d0" stroke="#dba4a3">
-<circle cx="75" cy="60" r="18"/><circle cx="100" cy="39" r="17"/>
-<circle cx="126" cy="61" r="18"/><circle cx="100" cy="80" r="18"/>
-<circle cx="100" cy="60" r="9" fill="#e8bf74"/>
-</g>
-<path d="M55 95 Q100 120 145 95" fill="none" stroke="#688c52" stroke-width="5"/>
-</svg>
-<a href="#products">✿ Gajra Collection →</a>
-</div>
-
-<div class="collection">
-<svg viewBox="0 0 200 130">
-<circle cx="100" cy="33" r="19" fill="none" stroke="#e9c68e" stroke-width="5"/>
-<path d="M100 52 L100 65" stroke="#e9c68e" stroke-width="4"/>
-<path d="M100 62 Q80 38 65 60 Q55 80 100 107 Q145 80 135 60 Q120 38 100 62Z" fill="#e5b4c3" stroke="#f3d6a2" stroke-width="3"/>
-<circle cx="100" cy="75" r="8" fill="#f8e4bc"/>
-</svg>
-<a href="#products">♡ Keychains →</a>
-</div>
-
-</div>
-</section>
-
-<section class="products" id="products">
-<h2>Our Products</h2>
-<p>Your handmade collection will appear here.</p>
-</section>
-
-<section class="about" id="about">
-<h2>About Bismillah Beads</h2>
-<p>Little Beads, Beautiful Stories. Every creation is made with love and care. ♡</p>
-</section>
-
-<section class="contact" id="contact">
-<h2>Contact Us</h2>
-<p>For orders and inquiries, contact us on WhatsApp.</p>
-</section>
-
-<div class="benefits">
-<span>◇ Premium Quality</span>
-<span>♙ Perfect for Gifting</span>
-<span>♡ Made with Love</span>
-<span>♧ Fast Delivery</span>
-</div>
-
-<footer class="footer">
-© 2026 Bismillah Beads<br>
-Handmade with Love ♡
-</footer>
-
-</body>
-</html>
+    @media (max-width: 900px) {
+      .main-nav { gap: 15px; }
+      .collection-grid, .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .collection-card { min-height: 240px; }
+      .story-inner { gap: 38px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 520px); }
+      .nav-wrap { min-height: 66px; }
+      .brand-name { font-size: 32px; }
+      .brand-sub { font-size: 7px; }
+      .menu-toggle { display: grid; }
+      .main-nav { position: absolute; top: 66px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 10px 18px 17px; border-bottom: 1px solid rgba(214,173,114,.35); background: var(--wine-900); box-shadow: 0 12px 20px rgba(0,0,0,.17); }
+      .main-nav.show { display: flex; flex-direction: column; }
+      .main-nav a { padding: 12px 5px; border-bottom: 1px solid rgba(214,173,114,.12); }
+      .nav-actions { gap: 7px; }
+      .icon-btn { width: 36px; height: 36px; }
+      .hero { min-height: 535px; }
