@@ -898,6 +898,24 @@ footer { padding: 42px 0 22px; color: #e7d0c3; background: var(--wine-950); }
   const app = initializeApp(firebaseConfig);
   console.log("Firebase Connected!");
 </script>
+<div id="admin-login">
+  <h2>Admin Login</h2>
 
+  <input
+    type="email"
+    id="adminEmail"
+    placeholder="Enter Email"
+  >
+
+  <input
+    type="password"
+    id="adminPassword"
+    placeholder="Enter Password"
+  >
+
+  <button onclick="adminLogin()">Login</button>
+
+  <p id="loginMessage"></p>
+</div>
 </body>
 </html>
